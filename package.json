@@ -1,0 +1,23 @@
+{
+  "name": "fitness-age",
+  "version": "1.0.0",
+  "description": "FitAge — VO2 max & fitness age calculator with longevity percentile",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "@fontsource/archivo": "^5.2.5",
+    "@fontsource/hanken-grotesk": "^5.2.5",
+    "astro": "^5.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
