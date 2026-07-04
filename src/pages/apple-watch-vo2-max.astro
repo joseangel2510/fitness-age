@@ -1,0 +1,15 @@
+---
+import Article from '../layouts/Article.astro';
+import body from '../guides/apple-watch-vo2-max.html?raw';
+---
+
+<Article
+  title="Apple Watch VO2 Max: What Your Cardio Fitness Means"
+  description="Where to find your Apple Watch VO2 max, what the number means, and why it reads about 6 points low. Get your percentile and fitness age."
+  path="/apple-watch-vo2-max/"
+  h1="Apple Watch VO₂ Max: What Your Cardio Fitness Number Means"
+  updated="2026-07-03"
+  current="watch"
+>
+  <Fragment set:html={body} />
+</Article>

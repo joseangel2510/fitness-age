@@ -1,0 +1,15 @@
+---
+import Article from '../layouts/Article.astro';
+import body from '../guides/fitness-age-explained.html?raw';
+---
+
+<Article
+  title="Fitness Age Explained: What It Is and Why It Matters"
+  description="Your fitness age is the age your VO2 max would be average. What it means, where it comes from, and how to make yours younger."
+  path="/fitness-age-explained/"
+  h1="Fitness Age Explained"
+  updated="2026-07-03"
+  current="guides"
+>
+  <Fragment set:html={body} />
+</Article>

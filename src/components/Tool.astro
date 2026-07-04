@@ -1,0 +1,116 @@
+---
+/**
+ * The interactive VO2 max & fitness age calculator. Server renders the shell;
+ * behavior is in src/scripts/tool.ts (the site's only client JS).
+ *
+ * DOM contract (used by tool.ts + Playwright — keep in sync):
+ * #test (select) · dynamic field wrappers by data-for="<field>"
+ * #age #sex #weight #weight-unit #time #hr #distance #vo2 #device
+ * #tool-hint #results .r-vo2 .r-fitage .r-pct .r-cat .gauge (SVG) .r-verdict
+ * #btn-share #btn-card · .wearable-note
+ */
+const TESTS = [
+  { v: 'wearable', label: 'I have my watch VO₂ number' },
+  { v: 'rockport', label: '1-mile walk test (Rockport)' },
+  { v: 'cooper15-simple', label: '1.5-mile run (Cooper)' },
+  { v: 'george15', label: '1.5-mile run + weight (George)' },
+  { v: 'cooper12', label: '12-minute run (Cooper)' },
+  { v: 'george1mile', label: '1-mile jog + heart rate (George)' },
+  { v: 'step', label: '3-minute step test (Queen’s)' },
+];
+---
+
+<section id="tool" class="tool card" aria-label="VO2 max and fitness age calculator">
+  <form class="tool-form no-print" autocomplete="off" onsubmit="return false">
+    <div class="field">
+      <label for="test">How do you want to estimate it?</label>
+      <select id="test">
+        {TESTS.map((t) => <option value={t.v}>{t.label}</option>)}
+      </select>
+    </div>
+
+    <div class="grid">
+      <div class="field" data-for="age">
+        <label for="age">Age</label>
+        <input type="text" inputmode="numeric" id="age" value="35" />
+      </div>
+      <div class="field" data-for="sex">
+        <label for="sex">Sex (for reference norms)</label>
+        <select id="sex">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+
+      <div class="field" data-for="vo2" hidden>
+        <label for="vo2">VO₂ max shown on your watch</label>
+        <input type="text" inputmode="decimal" id="vo2" placeholder="e.g. 42" />
+      </div>
+      <div class="field" data-for="device" hidden>
+        <label for="device">Which device?</label>
+        <select id="device">
+          <option value="apple">Apple Watch</option>
+          <option value="garmin">Garmin</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="field" data-for="weight" hidden>
+        <label for="weight">Body weight</label>
+        <div class="input-row">
+          <input type="text" inputmode="numeric" id="weight" placeholder="e.g. 160" />
+          <select id="weight-unit" aria-label="Weight unit">
+            <option value="lb">lb</option>
+            <option value="kg">kg</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" data-for="time" hidden>
+        <label for="time" id="time-label">Time (mm:ss)</label>
+        <input type="text" inputmode="text" id="time" placeholder="e.g. 12:30" />
+      </div>
+      <div class="field" data-for="distance" hidden>
+        <label for="distance">Distance in 12 min (meters)</label>
+        <input type="text" inputmode="numeric" id="distance" placeholder="e.g. 2400" />
+      </div>
+      <div class="field" data-for="hr" hidden>
+        <label for="hr" id="hr-label">Heart rate (bpm)</label>
+        <input type="text" inputmode="numeric" id="hr" placeholder="e.g. 150" />
+      </div>
+    </div>
+  </form>
+
+  <p id="tool-hint" class="tool-hint no-print" role="status"></p>
+  <p class="wearable-note no-print"></p>
+
+  <div id="results" hidden>
+    <div class="result-head">
+      <div class="gauge-wrap">
+        <svg class="gauge" viewBox="0 0 200 116" role="img" aria-label="Fitness percentile gauge"></svg>
+        <div class="gauge-center">
+          <span class="r-cat"></span>
+        </div>
+      </div>
+      <div class="result-figures">
+        <div class="fig fig-vo2"><span class="k">VO₂ max</span><span class="v r-vo2"></span><span class="u">mL/kg/min</span></div>
+        <div class="fig fig-age"><span class="k">Fitness age</span><span class="v r-fitage"></span></div>
+        <div class="fig fig-pct"><span class="k">Percentile</span><span class="v r-pct"></span><span class="u">vs your age &amp; sex</span></div>
+      </div>
+    </div>
+
+    <p class="r-verdict"></p>
+
+    <div class="tool-actions no-print">
+      <button type="button" class="btn btn-primary" id="btn-card">📸 Download my result card</button>
+      <button type="button" class="btn btn-ghost" id="btn-share">🔗 Copy link</button>
+    </div>
+
+    <p class="disclaimer">
+      Educational estimate, not medical advice. VO₂ max from a field test or a watch carries real error (±3–5, and
+      watches can be off 10–15%), so your true percentile and fitness age may differ by several points/years. Don't use
+      this to make medical decisions; see a physician before changing your exercise routine.
+    </p>
+  </div>
+</section>
+
+<script src="../scripts/tool.ts"></script>

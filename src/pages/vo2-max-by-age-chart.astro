@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import FaqBlock from '../components/FaqBlock.astro';
+import { SITE_URL, SITE_NAME } from '../config';
+import { bandRows, NORMS_SOURCE, NORMS_LAST_VERIFIED } from '../lib/norms';
+
+const men = bandRows('male');
+const women = bandRows('female');
+const path = '/vo2-max-by-age-chart/';
+const title = 'VO2 Max by Age Chart (Men & Women) — Percentiles';
+const description =
+  'VO2 max norms by age and sex from the FRIEND registry: see the 5th, 25th, 50th, 75th, and 95th percentile values for men and women, 20 to 79.';
+
+const faqItems = [
+  {
+    q: 'What is the average VO2 max by age?',
+    a: `The average (50th percentile) VO2 max for men falls from about ${men[0].p50} mL/kg/min in your 20s to about ${men[5].p50} in your 70s; for women, from about ${women[0].p50} to about ${women[5].p50}. Use the calculator to see exactly where your number lands.`,
+  },
+  {
+    q: 'Where do these numbers come from?',
+    a: `They are US reference standards from the FRIEND registry (Kaminsky et al., Mayo Clinic Proceedings 2015), based on thousands of maximal treadmill tests in healthy adults — the same data ACSM's Guidelines use. Last verified ${NORMS_LAST_VERIFIED}.`,
+  },
+  {
+    q: 'Is a higher or lower VO2 max better?',
+    a: 'Higher is better. A higher VO2 max means your heart and lungs deliver more oxygen to your muscles, and it is associated with better health and lower mortality risk. Find your percentile with the calculator, then see how to improve it.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'VO2 Max by Age Chart',
+    description,
+    dateModified: '2026-07-03',
+    author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    mainEntityOfPage: new URL(path, SITE_URL).href,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'VO2 Max by Age', item: new URL(path, SITE_URL).href },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} path={path} schema={schema} current="chart">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span aria-hidden="true">›</span> <span>VO₂ Max by Age</span>
+    </nav>
+    <article class="prose">
+      <h1>VO₂ Max by Age Chart (Men &amp; Women)</h1>
+      <p>
+        These are US reference standards for VO₂ max (mL/kg/min) by age and sex, from the FRIEND registry — the data
+        behind ACSM's fitness guidelines. Find your row, then use the <a href="/">calculator</a> to see your exact
+        percentile and <a href="/fitness-age-explained/">fitness age</a>. The 50th-percentile column is an exactly
+        average person for that age and sex.
+      </p>
+
+      <h2>Men — VO₂ max percentiles by age</h2>
+      <table>
+        <thead>
+          <tr><th>Age</th><th>5th (low)</th><th>25th</th><th>50th (median)</th><th>75th</th><th>95th (elite)</th></tr>
+        </thead>
+        <tbody>
+          {men.map((r) => (
+            <tr>
+              <td><strong>{r.label}</strong></td>
+              <td>{r.p5}</td>
+              <td>{r.p25}</td>
+              <td>{r.p50}</td>
+              <td>{r.p75}</td>
+              <td>{r.p95}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <h2>Women — VO₂ max percentiles by age</h2>
+      <table>
+        <thead>
+          <tr><th>Age</th><th>5th (low)</th><th>25th</th><th>50th (median)</th><th>75th</th><th>95th (elite)</th></tr>
+        </thead>
+        <tbody>
+          {women.map((r) => (
+            <tr>
+              <td><strong>{r.label}</strong></td>
+              <td>{r.p5}</td>
+              <td>{r.p25}</td>
+              <td>{r.p50}</td>
+              <td>{r.p75}</td>
+              <td>{r.p95}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <h2>How to read the chart</h2>
+      <p>
+        Compare your VO₂ max to your own age-and-sex row. Landing near the 50th column is average; the 75th is good; the
+        95th is elite for your group. Because the bar drops with age, a number that's average at 25 can be excellent at
+        55 — which is exactly why a <a href="/good-vo2-max-by-age/">good VO₂ max depends on your age</a>, and why the
+        calculator reports a percentile rather than a single cutoff.
+      </p>
+      <p class="disclaimer">
+        Source: {NORMS_SOURCE}. These come from a healthy US reference sample and skew slightly fitter than the whole
+        population; field-test and smartwatch estimates carry error of several points. Educational information, not
+        medical advice.
+      </p>
+    </article>
+    <AdSlot />
+    <FaqBlock items={faqItems} />
+  </div>
+</Base>
+
+<style>
+  .crumbs {
+    font-size: 0.85rem;
+    color: var(--ink-2);
+    padding-block: 1.2rem 0.5rem;
+  }
+</style>

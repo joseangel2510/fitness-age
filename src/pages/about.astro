@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="About FitAge"
+  description="Why FitAge exists: turn a VO2 max number into a clear fitness age and an exact percentile, using published reference standards — honestly."
+  path="/about/"
+>
+  <div class="wrap">
+    <article class="prose" style="padding-block: 2rem;">
+      <h1>About FitAge</h1>
+      <p>
+        FitAge does one thing: it turns a VO₂ max — from a quick field test or the number your smartwatch already shows
+        — into a clear <strong>fitness age</strong> and an <strong>exact percentile</strong> versus people your age and
+        sex, with a shareable result and guidance on how to improve.
+      </p>
+      <p>
+        We built it because the existing tools stop short. Most output a bare number, or a vague "good/excellent," and
+        none help the millions of people staring at a "Cardio Fitness" number on their watch, wondering what it means.
+        A VO₂ max of 42 is average for a man in his 30s but excellent for a man in his 50s — so a single number without
+        context is nearly useless. FitAge gives you the context.
+      </p>
+      <h2>Methodology &amp; sources</h2>
+      <p>
+        Everything is computed in your browser — your numbers never leave your device. VO₂ max is estimated with
+        validated field-test equations (Rockport walk — Kline 1987; Cooper 1968; George 1993; Queen's College step —
+        McArdle 1972). Percentiles use the <strong>FRIEND registry</strong> US reference standards (Kaminsky et al.,
+        <em>Mayo Clinic Proceedings</em> 2015), the data behind ACSM's guidelines. Fitness age follows the HUNT/CERG
+        method. The longevity framing draws on Mandsager et al., <em>JAMA Network Open</em> 2018.
+      </p>
+      <h2>Honesty about accuracy</h2>
+      <p>
+        These are <strong>educational estimates, not medical measurements.</strong> Field-test and smartwatch VO₂ max
+        carry real error (several points either way; watches can be off 10–15%), and the resulting percentile and
+        fitness age inherit that error. Apple Watch in particular tends to under-report. We show ranges, cite our
+        sources, and always point you to a physician for medical decisions.
+      </p>
+      <p>
+        FitAge is free, supported by advertising, and requires no account. See our
+        <a href="/privacy-policy/">privacy policy</a> and <a href="/terms/">terms of use</a>. Found an error?
+        <a href="/contact/">Tell us</a>.
+      </p>
+    </article>
+  </div>
+</Base>

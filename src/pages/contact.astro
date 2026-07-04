@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT_EMAIL } from '../config';
+---
+
+<Base
+  title="Contact FitAge"
+  description="Questions, corrections, or feedback about FitAge's VO2 max and fitness age calculator? Here's how to reach us."
+  path="/contact/"
+>
+  <div class="wrap">
+    <article class="prose" style="padding-block: 2rem;">
+      <h1>Contact</h1>
+      <p>Spotted a number that looks off, or have feedback on the tool or a guide? We read everything — accuracy is the point.</p>
+      <p>Email us at <a href={`mailto:${CONTACT_EMAIL}`}><strong>{CONTACT_EMAIL}</strong></a>.</p>
+      <p>Please don't send personal health records or account details — a general description is all we need. FitAge can't provide medical advice; for that, talk to a qualified healthcare professional.</p>
+    </article>
+  </div>
+</Base>

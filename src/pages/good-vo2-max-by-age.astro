@@ -1,0 +1,15 @@
+---
+import Article from '../layouts/Article.astro';
+import body from '../guides/good-vo2-max-by-age.html?raw';
+---
+
+<Article
+  title="What's a Good VO2 Max for My Age?"
+  description="A good VO2 max depends on your age and sex. See the average by age for men and women, and find your exact percentile."
+  path="/good-vo2-max-by-age/"
+  h1="What's a Good VO₂ Max for My Age?"
+  updated="2026-07-03"
+  current="chart"
+>
+  <Fragment set:html={body} />
+</Article>

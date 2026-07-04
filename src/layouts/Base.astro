@@ -1,0 +1,109 @@
+---
+import '@fontsource/archivo/latin-700.css';
+import '@fontsource/archivo/latin-800.css';
+import '@fontsource/hanken-grotesk/latin-400.css';
+import '@fontsource/hanken-grotesk/latin-600.css';
+import '../styles/global.css';
+import { SITE_URL, SITE_NAME, ADSENSE_CLIENT_ID } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  schema?: object[];
+  current?: string;
+}
+
+const { title, description, path, schema = [], current } = Astro.props;
+const canonical = new URL(path, SITE_URL).href;
+const ogImage = new URL('/og.png', SITE_URL).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e1116" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    {
+      ADSENSE_CLIENT_ID && (
+        <script
+          is:inline
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+          crossorigin="anonymous"
+        />
+      )
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a href="/" class="wordmark" aria-label={`${SITE_NAME} home`}>
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#FF4D6D"></stop>
+                <stop offset="1" stop-color="#C64BFF"></stop>
+              </linearGradient>
+            </defs>
+            <rect x="1" y="1" width="30" height="30" rx="8" fill="#171B22" stroke="rgba(255,255,255,.12)"></rect>
+            <path d="M5 21 L11 21 L14 11 L18 25 L21 16 L27 16" fill="none" stroke="url(#g)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>Fit<em>Age</em></span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/" aria-current={current === 'home' ? 'page' : undefined}>Calculator</a>
+          <a href="/vo2-max-by-age-chart/" aria-current={current === 'chart' ? 'page' : undefined}>By Age</a>
+          <a href="/apple-watch-vo2-max/" aria-current={current === 'watch' ? 'page' : undefined}>Watch VO₂</a>
+          <a href="/how-to-improve-vo2-max/" aria-current={current === 'guides' ? 'page' : undefined}>Improve</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <nav aria-label="Footer">
+          <a href="/">VO₂ Max Calculator</a>
+          <a href="/vo2-max-by-age-chart/">VO₂ Max by Age</a>
+          <a href="/good-vo2-max-by-age/">Good VO₂ Max?</a>
+          <a href="/apple-watch-vo2-max/">Apple Watch VO₂</a>
+          <a href="/garmin-vo2-max/">Garmin VO₂</a>
+          <a href="/how-to-improve-vo2-max/">Improve VO₂ Max</a>
+          <a href="/fitness-age-explained/">Fitness Age</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy-policy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+        </nav>
+        <p>
+          {SITE_NAME} provides general fitness and educational estimates only — not medical advice, diagnosis, or
+          treatment. VO₂ max, fitness age, and percentile figures are estimates based on population reference data
+          (FRIEND registry; HUNT/CERG) and the number you enter; individual results vary. Consult your physician before
+          starting or changing an exercise program.
+        </p>
+        <p>© 2026 {SITE_NAME}.</p>
+      </div>
+    </footer>
+  </body>
+</html>

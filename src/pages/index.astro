@@ -1,0 +1,166 @@
+---
+import Base from '../layouts/Base.astro';
+import Tool from '../components/Tool.astro';
+import FaqBlock from '../components/FaqBlock.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { SITE_URL, SITE_NAME } from '../config';
+
+const faqItems = [
+  {
+    q: 'What is VO₂ max?',
+    a: 'VO₂ max is the maximum amount of oxygen your body can use during intense exercise, measured in milliliters of oxygen per kilogram of body weight per minute (mL/kg/min). It is the single best measure of cardiorespiratory (heart and lung) fitness, and one of the strongest predictors of long-term health.',
+  },
+  {
+    q: 'What is a good VO₂ max for my age?',
+    a: 'It depends on your age and sex. A "good" value for a 25-year-old man is very different from a good value for a 60-year-old woman. That is why this tool compares your number to same-age, same-sex US reference data (the FRIEND registry) and gives you an exact percentile instead of a vague label. See the full <a href="/vo2-max-by-age-chart/">VO₂ max by age chart</a>.',
+  },
+  {
+    q: 'What does "fitness age" mean?',
+    a: 'Your fitness age is the age at which your VO₂ max would be average for the population. If you are 45 but your VO₂ max matches the median for 35-year-olds, your fitness age is about 35 — your heart and lungs are performing like someone a decade younger. It is a friendlier way to read the same number, popularized by researchers at NTNU (the HUNT study).',
+  },
+  {
+    q: 'How do I find my VO₂ max without a lab test?',
+    a: 'You can estimate it from a simple field test — a 1-mile walk, a 1.5-mile run, a 12-minute run, or a 3-minute step test — using validated equations (Rockport, Cooper, George, Queen\'s College). Or, if you own an Apple Watch, Garmin, or similar, your watch already estimates it; just paste that number in.',
+  },
+  {
+    q: 'My Apple Watch shows a low VO₂ max — is it accurate?',
+    a: 'Apple Watch tends to under-report VO₂ max — a 2025 peer-reviewed study found it reads about 6 mL/kg/min low on average. So a "low" number may be better than it looks. This tool offers an optional adjusted estimate for Apple Watch. Garmin estimates are generally closer to lab values. See our <a href="/apple-watch-vo2-max/">Apple Watch VO₂ max guide</a>.',
+  },
+  {
+    q: 'Why does VO₂ max matter for longevity?',
+    a: 'Large studies link higher cardiorespiratory fitness to substantially lower risk of dying from any cause — in one 122,000-person study, low fitness was a stronger mortality risk factor than smoking, high blood pressure, or diabetes. Higher VO₂ max is associated with living longer; the percentile here reflects that fitness ranking, not a personal survival prediction.',
+  },
+  {
+    q: 'How can I improve my VO₂ max?',
+    a: 'The most effective approach combines high-intensity intervals (like 4×4-minute hard efforts) with a base of easy "Zone 2" aerobic training. Most people can raise their VO₂ max meaningfully over a few months. See <a href="/how-to-improve-vo2-max/">how to improve your VO₂ max</a>.',
+  },
+  {
+    q: 'Is this a medical test?',
+    a: 'No. This is an educational estimate based on population reference data and the number you enter — not a diagnosis or medical advice. Estimates carry real error (several points either way). Talk to your doctor before starting or changing an exercise program, especially if you have any heart condition or symptoms.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: `${SITE_NAME} — VO2 Max & Fitness Age Calculator`,
+    url: SITE_URL,
+    applicationCategory: 'HealthApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description:
+      'Free VO2 max and fitness age calculator: estimate your VO2 max from a field test or your smartwatch, and see your exact percentile and fitness age vs peers.',
+  },
+];
+---
+
+<Base
+  title="VO2 Max & Fitness Age Calculator: Your Percentile"
+  description="Estimate your VO2 max from a field test or your smartwatch, then see your fitness age and exact percentile vs people your age and sex. Free, instant."
+  path="/"
+  schema={schema}
+  current="home"
+>
+  <div class="wrap">
+    <section class="hero">
+      <p class="kicker reveal">Free · instant · no sign-up</p>
+      <h1 class="reveal">What's your <em>fitness age?</em></h1>
+      <p class="lede reveal">
+        Your VO₂ max is the best single measure of how fit — and how healthy — your heart and lungs are. Estimate it
+        from a quick test or paste the number your watch shows, and see your fitness age and exact percentile versus
+        people your age.
+      </p>
+    </section>
+
+    <Tool />
+    <AdSlot />
+
+    <article class="prose">
+      <h2 id="what">Why VO₂ max is worth knowing</h2>
+      <p>
+        <strong>VO₂ max</strong> is how much oxygen your body can use at full effort (in mL/kg/min). It is the gold
+        standard for cardiorespiratory fitness — and one of the most powerful health numbers you have. In a
+        122,000-person study, low fitness was a <em>stronger</em> predictor of early death than smoking, high blood
+        pressure, or diabetes. The good news: unlike your age, your VO₂ max is something you can actually improve.
+      </p>
+
+      <h2 id="percentile">A real percentile, not a vague label</h2>
+      <p>
+        Most calculators hand you a bare number, or a fuzzy "good/excellent." A VO₂ max of 42 means something totally
+        different for a 25-year-old than for a 60-year-old. FitAge compares your estimate to same-age, same-sex US
+        reference data (the <strong>FRIEND registry</strong>, the standard behind ACSM's guidelines) and shows your
+        exact percentile — so you know where you actually stand. Browse the full
+        <a href="/vo2-max-by-age-chart/">VO₂ max by age chart</a> or see
+        <a href="/good-vo2-max-by-age/">what counts as a good VO₂ max for your age</a>.
+      </p>
+
+      <h2 id="watch">Already have a number on your watch?</h2>
+      <p>
+        Apple Watch (it calls it "Cardio Fitness"), Garmin, and others estimate VO₂ max for you — but few people know
+        what the number means or whether it's accurate. Apple Watch actually tends to read about 6 points low. Paste
+        your watch number into the tool for an instant percentile and fitness age, and read our guides on the
+        <a href="/apple-watch-vo2-max/">Apple Watch VO₂ max number</a> and
+        <a href="/garmin-vo2-max/">Garmin VO₂ max accuracy</a>.
+      </p>
+
+      <h2 id="how">How to test it in a few minutes</h2>
+      <ol>
+        <li><strong>Pick a test</strong> — a 1-mile walk, a 1.5-mile or 12-minute run, a 1-mile jog, or a 3-minute step test. No lab needed.</li>
+        <li><strong>Enter your result</strong> plus age and sex.</li>
+        <li>
+          <strong>Read your card</strong> — VO₂ max, fitness age, percentile, and category, with a shareable result
+          image. Then see <a href="/how-to-improve-vo2-max/">how to raise it</a>.
+        </li>
+      </ol>
+    </article>
+
+    <AdSlot />
+    <FaqBlock items={faqItems} />
+
+    <p class="methodology prose">
+      <strong>Methodology &amp; sources:</strong> VO₂ max is estimated using published field-test equations (Rockport
+      walk — Kline 1987; Cooper 1968; George 1993; Queen's College step — McArdle 1972). Percentiles use the FRIEND
+      registry US reference standards (Kaminsky et al., <em>Mayo Clinic Proceedings</em> 2015), which ACSM's Guidelines
+      reproduce. Fitness age follows the HUNT/CERG method. Longevity context: Mandsager et al., <em>JAMA Network Open</em>
+      2018. These are educational estimates, not medical measurements.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 6vw, 3.4rem) clamp(1.4rem, 4vw, 2rem);
+    max-width: 48rem;
+  }
+  .kicker {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 0.6rem;
+  }
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--accent), var(--magenta));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .lede {
+    margin-top: 1rem;
+    font-size: 1.15rem;
+    color: var(--ink-2);
+  }
+  article.prose {
+    margin-top: 3rem;
+  }
+  .methodology {
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    color: var(--ink-2);
+    border-top: var(--hairline);
+    padding-top: 1rem;
+  }
+</style>

@@ -1,0 +1,15 @@
+---
+import Article from '../layouts/Article.astro';
+import body from '../guides/garmin-vo2-max.html?raw';
+---
+
+<Article
+  title="Garmin VO2 Max: How Accurate Is It?"
+  description="How Garmin estimates VO2 max with Firstbeat, how accurate it really is versus a lab, and how to make your number more reliable."
+  path="/garmin-vo2-max/"
+  h1="Garmin VO₂ Max: How Accurate Is It?"
+  updated="2026-07-03"
+  current="watch"
+>
+  <Fragment set:html={body} />
+</Article>

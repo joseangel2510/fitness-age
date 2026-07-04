@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT_EMAIL } from '../config';
+---
+
+<Base
+  title="Terms of Use | FitAge"
+  description="Terms of use for FitAge: free educational fitness estimates, not medical advice, standard disclaimers."
+  path="/terms/"
+>
+  <div class="wrap">
+    <article class="prose" style="padding-block: 2rem;">
+      <h1>Terms of Use</h1>
+      <p><em>Last updated: July 3, 2026</em></p>
+
+      <h2>What FitAge is</h2>
+      <p>
+        FitAge provides free, educational calculators and articles about VO₂ max, fitness age, and cardiorespiratory
+        fitness. By using the site you agree to these terms.
+      </p>
+
+      <h2>Not medical advice</h2>
+      <p>
+        Everything here is general fitness and educational information and estimation — <strong>not medical advice,
+        diagnosis, or treatment,</strong> and not a substitute for consultation with a qualified healthcare
+        professional. VO₂ max, fitness age, and percentile figures are estimates based on population reference data and
+        the number you enter; individual results vary and carry error. Do not use these results to make medical
+        decisions. Consult your physician before starting or changing an exercise program — especially if you have a
+        heart condition, symptoms such as chest pain or shortness of breath, or other health concerns. If you have a
+        medical emergency, call your local emergency number.
+      </p>
+
+      <h2>No warranties</h2>
+      <p>
+        The site is provided "as is." We work to keep the equations and reference data correct, but we make no warranty
+        that the site is error-free and accept no liability for decisions made based on it.
+      </p>
+
+      <h2>Acceptable use</h2>
+      <p>You may link to, share, and print FitAge's output for personal use. You may not scrape, republish, or resell the site's content.</p>
+
+      <h2>Advertising</h2>
+      <p>
+        FitAge displays ads served by third parties (Google AdSense). Advertisers are responsible for their own content;
+        an ad's presence is not our endorsement. See our <a href="/privacy-policy/">privacy policy</a> for how
+        advertising cookies work.
+      </p>
+
+      <h2>Changes</h2>
+      <p>We may update these terms; continued use after changes means you accept them.</p>
+
+      <h2>Contact</h2>
+      <p>Questions? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    </article>
+  </div>
+</Base>
